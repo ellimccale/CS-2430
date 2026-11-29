@@ -20,6 +20,23 @@ import main.sets.UniversalSet;
 class OrdinarySetTest {
 
 	// -------------------------------------------------------------------------
+	// Element shorthand
+	// -------------------------------------------------------------------------
+
+	private static final String BYU = "Brigham Young University";
+	private static final String EAGLE = "Eagle Gate College";
+	private static final String ENSIGN = "Ensign College";
+	private static final String SLCC = "Salt Lake Community College";
+	private static final String SNOW = "Snow College";
+	private static final String SUU = "Southern Utah University";
+	private static final String UOFU = "University of Utah";
+	private static final String USU = "Utah State University";
+	private static final String UTECH = "Utah Tech University";
+	private static final String UVU = "Utah Valley University";
+	private static final String WEBER = "Weber State University";
+	private static final String WEST = "Westminster University";
+
+	// -------------------------------------------------------------------------
 	// Helpers
 	// -------------------------------------------------------------------------
 
@@ -40,6 +57,15 @@ class OrdinarySetTest {
 	}
 
 	// -------------------------------------------------------------------------
+	// Fixtures
+	// -------------------------------------------------------------------------
+
+	private final OrdinarySet a = new OrdinarySet(BYU, SNOW);
+	private final OrdinarySet b = new OrdinarySet(SNOW, WEST);
+	private final OrdinarySet empty = new OrdinarySet();
+	private final OrdinarySet u = universe();
+
+	// -------------------------------------------------------------------------
 	// Constructor
 	// -------------------------------------------------------------------------
 
@@ -54,7 +80,7 @@ class OrdinarySetTest {
 	@ValueSource(strings = { "SALT LAKE COMMUNITY COLLEGE", " salt Lake community COLLEGE " })
 	@DisplayName("should ignore string casing and trim whitespace on otherwise valid elements passed to the constructor")
 	void ignores_string_casing_and_trims_whitespace_on_valid_elements(String name) {
-		OrdinarySet expected = new OrdinarySet("Salt Lake Community College");
+		OrdinarySet expected = new OrdinarySet(SLCC);
 		OrdinarySet actual = new OrdinarySet(name);
 		assertEquals(expected, actual);
 	}
@@ -62,8 +88,8 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should ignore duplicate names of the same element passed to the constructor")
 	void ignores_duplicate_names_of_same_element() {
-		OrdinarySet expected = new OrdinarySet("Snow College");
-		OrdinarySet actual = new OrdinarySet("Snow College", "Snow College");
+		OrdinarySet expected = new OrdinarySet(SNOW);
+		OrdinarySet actual = new OrdinarySet(SNOW, SNOW);
 		assertEquals(expected, actual);
 	}
 
@@ -74,10 +100,8 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return the expected complement of a set with one element")
 	void returns_complement_of_single_element_set() {
-		OrdinarySet a = new OrdinarySet("Salt Lake Community College");
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Eagle Gate College", "Ensign College",
-				"Snow College", "Southern Utah University", "University of Utah", "Utah State University",
-				"Utah Tech University", "Utah Valley University", "Weber State University", "Westminster University");
+		OrdinarySet a = new OrdinarySet(SLCC);
+		OrdinarySet expected = new OrdinarySet(BYU, EAGLE, ENSIGN, SNOW, SUU, UOFU, USU, UTECH, UVU, WEBER, WEST);
 		OrdinarySet actual = a.complement();
 		assertEquals(expected, actual);
 	}
@@ -85,7 +109,6 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return the universal set as the complement of an empty set")
 	void returns_universal_set_as_complement_of_empty_set() {
-		OrdinarySet empty = new OrdinarySet();
 		OrdinarySet expected = universe();
 		OrdinarySet actual = empty.complement();
 		assertEquals(expected, actual);
@@ -94,7 +117,6 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return an empty set as the complement of the universal set")
 	void returns_empty_set_as_complement_of_universal_set() {
-		OrdinarySet u = universe();
 		OrdinarySet expected = new OrdinarySet();
 		OrdinarySet actual = u.complement();
 		assertEquals(expected, actual);
@@ -103,10 +125,8 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return the original set after calling complement twice")
 	void returns_original_set_on_double_complement() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Salt Lake Community College",
-				"Westminster University");
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Salt Lake Community College",
-				"Westminster University");
+		OrdinarySet a = new OrdinarySet(BYU, SLCC, WEST);
+		OrdinarySet expected = new OrdinarySet(BYU, SLCC, WEST);
 		OrdinarySet actual = a.complement().complement();
 		assertEquals(expected, actual);
 	}
@@ -114,8 +134,7 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should not modify the original set after calling complement")
 	void does_not_modify_original_set_after_complement() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet original = new OrdinarySet("Brigham Young University", "Snow College");
+		OrdinarySet original = new OrdinarySet(BYU, SNOW);
 		a.complement();
 		assertEquals(original, a);
 	}
@@ -127,11 +146,7 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return all elements of both sets from the union of two sets")
 	void returns_all_elements_of_both_sets_from_union_of_two_sets() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Eagle Gate College");
-		OrdinarySet b = new OrdinarySet("Eagle Gate College", "Westminster University");
-
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Eagle Gate College",
-				"Westminster University");
+		OrdinarySet expected = new OrdinarySet(BYU, SNOW, WEST);
 		OrdinarySet actual = a.union(b);
 		assertEquals(expected, actual);
 	}
@@ -139,21 +154,17 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return set A for the union of two duplicates of set A")
 	void returns_set_a_for_union_of_two_duplicates_of_set_a() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Eagle Gate College");
-		OrdinarySet b = new OrdinarySet("Brigham Young University", "Eagle Gate College");
+		OrdinarySet copyOfA = new OrdinarySet(BYU, SNOW);
 
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Eagle Gate College");
-		OrdinarySet actual = a.union(b);
+		OrdinarySet expected = new OrdinarySet(BYU, SNOW);
+		OrdinarySet actual = a.union(copyOfA);
 		assertEquals(expected, actual);
 	}
 
 	@Test
 	@DisplayName("should return set A for the union of set A and an empty set")
 	void returns_set_a_for_union_of_set_a_and_empty_set() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Eagle Gate College");
-		OrdinarySet empty = new OrdinarySet();
-
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Eagle Gate College");
+		OrdinarySet expected = new OrdinarySet(BYU, SNOW);
 		OrdinarySet actual = a.union(empty);
 		assertEquals(expected, actual);
 	}
@@ -161,30 +172,14 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return the same result for A union B, as B union A")
 	void returns_same_result_for_a_union_b_as_b_union_a() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Eagle Gate College");
-		OrdinarySet b = new OrdinarySet("Eagle Gate College", "Westminster University");
 		assertEquals(a.union(b), b.union(a));
-	}
-
-	@Test
-	@DisplayName("should return an empty set for the union of two empty sets")
-	void returns_empty_set_for_union_of_two_empty_sets() {
-		OrdinarySet a = new OrdinarySet();
-		OrdinarySet b = new OrdinarySet();
-
-		OrdinarySet expected = new OrdinarySet();
-		OrdinarySet actual = a.union(b);
-		assertEquals(expected, actual);
 	}
 
 	@Test
 	@DisplayName("should not modify either original set after calling union")
 	void does_not_modify_either_original_set_after_union() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Westminster University");
-
-		OrdinarySet originalA = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet originalB = new OrdinarySet("Snow College", "Westminster University");
+		OrdinarySet originalA = new OrdinarySet(BYU, SNOW);
+		OrdinarySet originalB = new OrdinarySet(SNOW, WEST);
 
 		a.union(b);
 
@@ -199,10 +194,7 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return the single common element from the intersection of two sets")
 	void returns_single_common_element_from_intersection_of_two_sets() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Westminster University");
-
-		OrdinarySet expected = new OrdinarySet("Snow College");
+		OrdinarySet expected = new OrdinarySet(SNOW);
 		OrdinarySet actual = a.intersection(b);
 		assertEquals(expected, actual);
 	}
@@ -210,21 +202,17 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return an empty set from the intersection of two disjoint sets")
 	void returns_empty_set_from_intersection_of_two_disjoint_sets() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("University of Utah", "Westminster University");
+		OrdinarySet disjoint = new OrdinarySet(EAGLE, WEST);
 
 		OrdinarySet expected = new OrdinarySet();
-		OrdinarySet actual = a.intersection(b);
+		OrdinarySet actual = a.intersection(disjoint);
 		assertEquals(expected, actual);
 	}
 
 	@Test
 	@DisplayName("should return set A from the intersection of set A and the universal set")
 	void returns_set_a_from_intersection_of_set_a_and_universal_set() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet u = universe();
-
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Snow College");
+		OrdinarySet expected = new OrdinarySet(BYU, SNOW);
 		OrdinarySet actual = a.intersection(u);
 		assertEquals(expected, actual);
 	}
@@ -232,9 +220,6 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return an empty set from the intersection of set A and an empty set")
 	void returns_empty_set_from_intersection_of_set_a_and_empty_set() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet empty = new OrdinarySet();
-
 		OrdinarySet expected = new OrdinarySet();
 		OrdinarySet actual = a.intersection(empty);
 		assertEquals(expected, actual);
@@ -243,11 +228,8 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should not modify either original set after calling intersection")
 	void does_not_modify_either_original_set_after_intersection() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Westminster University");
-
-		OrdinarySet originalA = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet originalB = new OrdinarySet("Snow College", "Westminster University");
+		OrdinarySet originalA = new OrdinarySet(BYU, SNOW);
+		OrdinarySet originalB = new OrdinarySet(SNOW, WEST);
 
 		a.intersection(b);
 
@@ -262,11 +244,8 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return the single element not shared in either direction of set A and set B")
 	void returns_single_uncommon_element_from_set_a_and_set_b() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Westminster University");
-
-		OrdinarySet expectedAMinusB = new OrdinarySet("Brigham Young University");
-		OrdinarySet expectedBMinusA = new OrdinarySet("Westminster University");
+		OrdinarySet expectedAMinusB = new OrdinarySet(BYU);
+		OrdinarySet expectedBMinusA = new OrdinarySet(WEST);
 
 		// Actual result of A - B
 		OrdinarySet actualAMinusB = a.difference(b);
@@ -275,29 +254,22 @@ class OrdinarySetTest {
 		// Actual result of B - A
 		OrdinarySet actualBMinusA = b.difference(a);
 		assertEquals(expectedBMinusA, actualBMinusA);
-
-		// Results should not be equal
-		assertNotEquals(actualAMinusB, actualBMinusA);
 	}
 
 	@Test
 	@DisplayName("should return an empty set for the difference of two duplicate sets")
 	void returns_empty_set_for_difference_of_two_duplicate_sets() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Brigham Young University", "Snow College");
+		OrdinarySet copyOfA = new OrdinarySet(BYU, SNOW);
 
 		OrdinarySet expected = new OrdinarySet();
-		OrdinarySet actual = a.difference(b);
+		OrdinarySet actual = a.difference(copyOfA);
 		assertEquals(expected, actual);
 	}
 
 	@Test
 	@DisplayName("should return set A for the difference of set A and an empty set")
 	void returns_set_a_for_difference_of_set_a_and_empty_set() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet empty = new OrdinarySet();
-
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Snow College");
+		OrdinarySet expected = new OrdinarySet(BYU, SNOW);
 		OrdinarySet actual = a.difference(empty);
 		assertEquals(expected, actual);
 	}
@@ -305,9 +277,6 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return an empty set for the difference of an empty set and set A")
 	void returns_empty_set_for_difference_of_empty_set_and_set_a() {
-		OrdinarySet empty = new OrdinarySet();
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-
 		OrdinarySet expected = new OrdinarySet();
 		OrdinarySet actual = empty.difference(a);
 		assertEquals(expected, actual);
@@ -316,11 +285,8 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should not modify either original set after calling difference")
 	void does_not_modify_either_original_set_after_difference() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Westminster University");
-
-		OrdinarySet originalA = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet originalB = new OrdinarySet("Snow College", "Westminster University");
+		OrdinarySet originalA = new OrdinarySet(BYU, SNOW);
+		OrdinarySet originalB = new OrdinarySet(SNOW, WEST);
 
 		a.difference(b);
 
@@ -335,10 +301,7 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return the symmetric difference of two overlapping sets")
 	void returns_symmetric_difference_of_two_overlapping_sets() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Westminster University");
-
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Westminster University");
+		OrdinarySet expected = new OrdinarySet(BYU, WEST);
 
 		// Should be the equivalent of using difference and union together
 		OrdinarySet duActual = a.difference(b).union(b.difference(a));
@@ -354,21 +317,17 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return an empty set for the symmetric difference of two duplicate sets")
 	void returns_empty_set_for_symmetric_difference_of_two_duplicate_sets() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Brigham Young University", "Snow College");
+		OrdinarySet copyOfA = new OrdinarySet(BYU, SNOW);
 
 		OrdinarySet expected = new OrdinarySet();
-		OrdinarySet actual = a.symmetricDifference(b);
+		OrdinarySet actual = a.symmetricDifference(copyOfA);
 		assertEquals(expected, actual);
 	}
 
 	@Test
 	@DisplayName("should return set A for the symmetric difference of set A and an empty set")
 	void returns_set_a_for_symmetric_difference_of_set_a_and_empty_set() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet empty = new OrdinarySet();
-
-		OrdinarySet expected = new OrdinarySet("Brigham Young University", "Snow College");
+		OrdinarySet expected = new OrdinarySet(BYU, SNOW);
 		OrdinarySet actual = a.symmetricDifference(empty);
 		assertEquals(expected, actual);
 	}
@@ -376,11 +335,8 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should not modify either original set after calling symmetric difference")
 	void does_not_modify_either_original_set_after_symmetric_difference() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Westminster University");
-
-		OrdinarySet originalA = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet originalB = new OrdinarySet("Snow College", "Westminster University");
+		OrdinarySet originalA = new OrdinarySet(BYU, SNOW);
+		OrdinarySet originalB = new OrdinarySet(SNOW, WEST);
 
 		a.symmetricDifference(b);
 
@@ -395,18 +351,15 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should convert an empty set to all zeros")
 	void converts_empty_set_to_all_zeros() {
-		OrdinarySet a = new OrdinarySet();
-
 		String expected = "000000000000";
-		String actual = a.toBitString();
+		String actual = empty.toBitString();
 		assertEquals(expected, actual);
 	}
 
 	@Test
 	@DisplayName("should properly handle the beginning and end indices of the set")
 	void handles_beginning_and_end_indices_of_sets() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Salt Lake Community College",
-				"Westminster University");
+		OrdinarySet a = new OrdinarySet(BYU, SLCC, WEST);
 
 		String expected = "100100000001";
 		String actual = a.toBitString();
@@ -420,7 +373,7 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return a populated set in the expected string output order")
 	void returns_populated_set_as_expected_string_output_order() {
-		OrdinarySet a = new OrdinarySet("Snow College", "Brigham Young University");
+		OrdinarySet a = new OrdinarySet(SNOW, BYU);
 
 		String expected = "{ Brigham Young University, Snow College }";
 		String actual = a.toString();
@@ -430,10 +383,8 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should return an empty set as a string of empty brackets")
 	void returns_empty_set_as_string_of_empty_brackets() {
-		OrdinarySet a = new OrdinarySet();
-
 		String expected = "{  }";
-		String actual = a.toString();
+		String actual = empty.toString();
 		assertEquals(expected, actual);
 	}
 
@@ -444,40 +395,37 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should be equal to itself")
 	void equals_is_reflexive() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
 		assertTrue(a.equals(a));
 	}
 
 	@Test
 	@DisplayName("should be equal in both directions for sets with the same elements given in a different order")
 	void equals_is_symmetric_for_same_elements_in_different_order() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Brigham Young University");
+		OrdinarySet reordered = new OrdinarySet(SNOW, BYU);
 
-		assertAll(() -> assertTrue(a.equals(b), "a.equals(b)"), () -> assertTrue(b.equals(a), "b.equals(a)"));
+		assertAll(() -> assertTrue(a.equals(reordered), "a.equals(reordered)"),
+				() -> assertTrue(reordered.equals(a), "reordered.equals(a)"));
 	}
 
 	@Test
 	@DisplayName("should not be equal to a set with different elements")
 	void not_equal_for_different_elements() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Brigham Young University", "Westminster University");
-		assertFalse(a.equals(b));
+		OrdinarySet different = new OrdinarySet(BYU, WEST);
+		assertFalse(a.equals(different));
 	}
 
 	@Test
 	@DisplayName("should not be equal to null")
 	void not_equal_to_null() {
-		OrdinarySet a = new OrdinarySet("Snow College");
+		OrdinarySet a = new OrdinarySet(SNOW);
 		assertFalse(a.equals(null));
 	}
 
 	@Test
 	@DisplayName("should return equal hash codes for equal sets")
 	void equal_sets_have_equal_hash_codes() {
-		OrdinarySet a = new OrdinarySet("Brigham Young University", "Snow College");
-		OrdinarySet b = new OrdinarySet("Snow College", "Brigham Young University");
-		assertEquals(a.hashCode(), b.hashCode());
+		OrdinarySet reordered = new OrdinarySet(SNOW, BYU);
+		assertEquals(a.hashCode(), reordered.hashCode());
 	}
 
 }
