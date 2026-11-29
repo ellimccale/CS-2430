@@ -34,7 +34,7 @@ public final class MultiSet {
 	 * <p>
 	 * Names are matched on {@code UniversalSet.indexOf()}, which ignores letter
 	 * casing and strips whitespace.
-	 * 
+	 *
 	 * @param names the names of the elements to include in this new set, repeated
 	 *              once per occurrence.
 	 * @throws IllegalArgumentException if any name is {@code null}, blank, or not
@@ -59,7 +59,7 @@ public final class MultiSet {
 	 * <p>
 	 * This constructor is private because it trusts its argument: it does not check
 	 * the array's length or contents, or copy it.
-	 * 
+	 *
 	 * @param counts the array to wrap
 	 */
 	private MultiSet(int[] counts) {
@@ -69,7 +69,7 @@ public final class MultiSet {
 	/**
 	 * Returns the multiset union of this multiset and {@code other}: each element
 	 * appears as many times as its larger count in the two multisets.
-	 * 
+	 *
 	 * @param other the multiset to combine with this one
 	 * @return a new multiset containing the union
 	 */
@@ -86,7 +86,7 @@ public final class MultiSet {
 	/**
 	 * Returns the multiset intersection of this multiset and {@code other}: each
 	 * element appears as many times as its smaller count in the two multisets.
-	 * 
+	 *
 	 * @param other the multiset to combine with this one
 	 * @return a new multiset containing the intersection
 	 */
@@ -103,7 +103,7 @@ public final class MultiSet {
 	/**
 	 * Returns the multiset sum of this multiset and {@code other}: each element
 	 * appears as many times as its two counts added together.
-	 * 
+	 *
 	 * @param other the multiset to add to this one
 	 * @return a new multiset containing the sum
 	 */
@@ -121,7 +121,7 @@ public final class MultiSet {
 	 * Returns the multiset difference of this multiset minus {@code other}: each
 	 * element's count in {@code other} is subtracted from its count in this
 	 * multiset, with any result below zero set to zero.
-	 * 
+	 *
 	 * @param other the multiset whose counts are subtracted from this one
 	 * @return a new multiset containing the difference
 	 */
@@ -140,7 +140,7 @@ public final class MultiSet {
 	 * integers: each element's count within this multiset, in index order, where 0
 	 * represents that the element is absent from this multiset. Formatted as
 	 * {@code [1, 3, 7, ...]}.
-	 * 
+	 *
 	 * @return the counts, with one entry per element of the universal set
 	 */
 	public String toCountString() {
@@ -152,7 +152,7 @@ public final class MultiSet {
 	 * order, formatted as { A, B (2), C (3) }, where the number in parentheses is
 	 * how many times that element appears in this multiset. Elements with a count
 	 * of 0 are omitted.
-	 * 
+	 *
 	 * @return the element-name listing of this multiset
 	 */
 	@Override

@@ -39,7 +39,7 @@ public class UniversalSet {
 	 * <p>
 	 * Callers of this method must check for {@code -1} before using the result as
 	 * an array index.
-	 * 
+	 *
 	 * @param name the element name to look up (may be {@code null})
 	 * @return the zero-based index of the element, or {@code -1} if {@code name} is
 	 *         {@code null}, blank, or not an element of the set
@@ -63,7 +63,7 @@ public class UniversalSet {
 	/**
 	 * Returns the element at the given index in this universal set, using the
 	 * capitalization and spelling defined here.
-	 * 
+	 *
 	 * @param index the zero-based index of the element
 	 * @return the element name at {@code index}
 	 * @throws IndexOutOfBoundsException if {@code index} is negative or greater
