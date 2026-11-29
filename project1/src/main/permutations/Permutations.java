@@ -8,10 +8,10 @@
  */
 package main.permutations;
 
+import static main.utils.ArrayUtils.swap;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import static main.utils.ArrayUtils.swap;
 
 /**
  * Generates all permutations of the integers 1 through n using Heap's
@@ -26,7 +26,7 @@ public final class Permutations {
 
 	/**
 	 * Generates all permutations of the integers 1 through 4.
-	 * 
+	 *
 	 * @return a list containing all permutations
 	 */
 	public static List<int[]> generatePermutations() {
@@ -35,7 +35,7 @@ public final class Permutations {
 
 	/**
 	 * Generates all permutations of the integers 1 through n.
-	 * 
+	 *
 	 * @param n the length of the list to generate
 	 * @return a list containing all permutations
 	 * @throws IllegalArgumentException when n is less than 1 or greater than 10 (n
@@ -66,7 +66,7 @@ public final class Permutations {
 	 * results list.
 	 * <p>
 	 * Source: Heap's algorithm on Wikipedia
-	 * 
+	 *
 	 * @param k        the number of elements to permute
 	 * @param elements the array of elements being permuted
 	 * @param result   the resulting list of permutations

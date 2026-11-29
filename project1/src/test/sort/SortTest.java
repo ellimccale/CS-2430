@@ -7,6 +7,7 @@
  */
 package test.sort;
 
+import static main.permutations.Permutations.generatePermutations;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static test.sort.SortTestHelper.shuffledPermutation;
@@ -20,7 +21,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import static main.permutations.Permutations.generatePermutations;
 import main.sort.HeapSort;
 import main.sort.MergeSort;
 import main.sort.QuickSort;

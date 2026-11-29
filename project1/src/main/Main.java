@@ -70,11 +70,14 @@ public class Main {
 				fileDivider));
 
 		// Formatting for the console output
+		String conHeader = "=".repeat(FILE_DIVIDER_WIDTH);
 		String conDivider = "-".repeat(CONSOLE_COL_WIDTH * (INPUT_SIZES.length + 1));
 		String conCell = "%-" + CONSOLE_COL_WIDTH + "s";
 
 		StringBuilder console = new StringBuilder();
-		console.append(String.format("%s%n%s%n%s%n", conDivider, "Comparison counts (min / max / avg)", conDivider));
+		console.append(String.format("%s%n%s%n%s%n%n", conHeader,
+				"CS-2430 – Programming Project 1: Algorithm Performance", conHeader));
+		console.append(String.format("%s%n%s%n", "Comparison counts (min / max / avg)", conDivider));
 		console.append(String.format(conCell, "Algorithm"));
 		for (int n : INPUT_SIZES) {
 			console.append(String.format(conCell, "n = " + n));

@@ -16,7 +16,7 @@ final class ComparisonCounter {
 
 	/**
 	 * Compares two values and records the comparison.
-	 * 
+	 *
 	 * @param x the first integer to compare
 	 * @param y the second integer to compare
 	 * @return negative if {@code x < y}, zero if equal, positive if {@code x > y}

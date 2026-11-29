@@ -7,11 +7,11 @@
  */
 package test.sort;
 
+import static main.permutations.Permutations.generatePermutations;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-
-import static main.permutations.Permutations.generatePermutations;
 
 /**
  * Shared helpers for the sort tests. This class is not meant to be
