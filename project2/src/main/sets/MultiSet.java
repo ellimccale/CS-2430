@@ -149,9 +149,9 @@ public final class MultiSet {
 
 	/**
 	 * Returns the names of the elements in this multiset, in universal set index
-	 * order, formatted as { A x1, B x2, C x3 }, where the number after x is how
-	 * many times that element appears in this multiset. Elements with a count of 0
-	 * are omitted.
+	 * order, formatted as { A, B (2), C (3) }, where the number in parentheses is
+	 * how many times that element appears in this multiset. Elements with a count
+	 * of 0 are omitted.
 	 * 
 	 * @return the element-name listing of this multiset
 	 */
@@ -161,7 +161,9 @@ public final class MultiSet {
 
 		for (int i = 0; i < UniversalSet.size(); i++) {
 			if (this.counts[i] > 0) {
-				sj.add(UniversalSet.elementAt(i) + " x" + this.counts[i]);
+				String multiplicity = this.counts[i] > 1 ? (" (" + this.counts[i] + ")") : "";
+
+				sj.add(UniversalSet.elementAt(i) + multiplicity);
 			}
 		}
 

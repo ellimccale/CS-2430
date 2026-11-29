@@ -62,7 +62,7 @@ class OrdinarySetTest {
 
 	private final OrdinarySet a = new OrdinarySet(BYU, SNOW);
 	private final OrdinarySet b = new OrdinarySet(SNOW, WEST);
-	private final OrdinarySet empty = new OrdinarySet();
+	private final OrdinarySet e = new OrdinarySet();
 	private final OrdinarySet u = universe();
 
 	// -------------------------------------------------------------------------
@@ -110,7 +110,7 @@ class OrdinarySetTest {
 	@DisplayName("should return the universal set as the complement of an empty set")
 	void returns_universal_set_as_complement_of_empty_set() {
 		OrdinarySet expected = universe();
-		OrdinarySet actual = empty.complement();
+		OrdinarySet actual = e.complement();
 		assertEquals(expected, actual);
 	}
 
@@ -165,7 +165,7 @@ class OrdinarySetTest {
 	@DisplayName("should return set A for the union of set A and an empty set")
 	void returns_set_a_for_union_of_set_a_and_empty_set() {
 		OrdinarySet expected = new OrdinarySet(BYU, SNOW);
-		OrdinarySet actual = a.union(empty);
+		OrdinarySet actual = a.union(e);
 		assertEquals(expected, actual);
 	}
 
@@ -221,7 +221,7 @@ class OrdinarySetTest {
 	@DisplayName("should return an empty set from the intersection of set A and an empty set")
 	void returns_empty_set_from_intersection_of_set_a_and_empty_set() {
 		OrdinarySet expected = new OrdinarySet();
-		OrdinarySet actual = a.intersection(empty);
+		OrdinarySet actual = a.intersection(e);
 		assertEquals(expected, actual);
 	}
 
@@ -242,8 +242,8 @@ class OrdinarySetTest {
 	// -------------------------------------------------------------------------
 
 	@Test
-	@DisplayName("should return the single element not shared in either direction of set A and set B")
-	void returns_single_uncommon_element_from_set_a_and_set_b() {
+	@DisplayName("should return A - B and B - A for the difference of two overlappings sets")
+	void returns_a_minus_b_and_b_minus_a_for_overlapping_sets() {
 		OrdinarySet expectedAMinusB = new OrdinarySet(BYU);
 		OrdinarySet expectedBMinusA = new OrdinarySet(WEST);
 
@@ -270,7 +270,7 @@ class OrdinarySetTest {
 	@DisplayName("should return set A for the difference of set A and an empty set")
 	void returns_set_a_for_difference_of_set_a_and_empty_set() {
 		OrdinarySet expected = new OrdinarySet(BYU, SNOW);
-		OrdinarySet actual = a.difference(empty);
+		OrdinarySet actual = a.difference(e);
 		assertEquals(expected, actual);
 	}
 
@@ -278,7 +278,7 @@ class OrdinarySetTest {
 	@DisplayName("should return an empty set for the difference of an empty set and set A")
 	void returns_empty_set_for_difference_of_empty_set_and_set_a() {
 		OrdinarySet expected = new OrdinarySet();
-		OrdinarySet actual = empty.difference(a);
+		OrdinarySet actual = e.difference(a);
 		assertEquals(expected, actual);
 	}
 
@@ -328,7 +328,7 @@ class OrdinarySetTest {
 	@DisplayName("should return set A for the symmetric difference of set A and an empty set")
 	void returns_set_a_for_symmetric_difference_of_set_a_and_empty_set() {
 		OrdinarySet expected = new OrdinarySet(BYU, SNOW);
-		OrdinarySet actual = a.symmetricDifference(empty);
+		OrdinarySet actual = a.symmetricDifference(e);
 		assertEquals(expected, actual);
 	}
 
@@ -352,7 +352,7 @@ class OrdinarySetTest {
 	@DisplayName("should convert an empty set to all zeros")
 	void converts_empty_set_to_all_zeros() {
 		String expected = "000000000000";
-		String actual = empty.toBitString();
+		String actual = e.toBitString();
 		assertEquals(expected, actual);
 	}
 
@@ -384,7 +384,7 @@ class OrdinarySetTest {
 	@DisplayName("should return an empty set as a string of empty brackets")
 	void returns_empty_set_as_string_of_empty_brackets() {
 		String expected = "{  }";
-		String actual = empty.toString();
+		String actual = e.toString();
 		assertEquals(expected, actual);
 	}
 
@@ -402,7 +402,6 @@ class OrdinarySetTest {
 	@DisplayName("should be equal in both directions for sets with the same elements given in a different order")
 	void equals_is_symmetric_for_same_elements_in_different_order() {
 		OrdinarySet reordered = new OrdinarySet(SNOW, BYU);
-
 		assertAll(() -> assertTrue(a.equals(reordered), "a.equals(reordered)"),
 				() -> assertTrue(reordered.equals(a), "reordered.equals(a)"));
 	}
@@ -410,14 +409,19 @@ class OrdinarySetTest {
 	@Test
 	@DisplayName("should not be equal to a set with different elements")
 	void not_equal_for_different_elements() {
-		OrdinarySet different = new OrdinarySet(BYU, WEST);
-		assertFalse(a.equals(different));
+		assertFalse(a.equals(b));
+	}
+
+	@SuppressWarnings("unlikely-arg-type")
+	@Test
+	@DisplayName("should not be equal to an object of another type")
+	void not_equal_to_other_type() {
+		assertFalse(a.equals(SNOW));
 	}
 
 	@Test
 	@DisplayName("should not be equal to null")
 	void not_equal_to_null() {
-		OrdinarySet a = new OrdinarySet(SNOW);
 		assertFalse(a.equals(null));
 	}
 
