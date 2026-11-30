@@ -4,7 +4,8 @@
  * Project:     Programming Project 1 – Summer 2026
  * File:        Main.java
  * Description: Runs all four sorts on every permutation of n = 4, 6, and 8,
- *              and prints the results table.
+ *              prints the results table to the console, and writes every run
+ *              to output/results.txt.
  */
 package main;
 
@@ -26,9 +27,10 @@ import main.sort.QuickSort;
 import main.sort.ShakerSort;
 
 /**
- * Entry-point to the program. Runs all four sorts on every permutation of n =
- * 4, 6, and 8, prints the results table to the console, and writes every run to
- * output/results.txt.
+ * Entry point for Programming Project 1.
+ * <p>
+ * Runs all four sorts on every permutation of n = 4, 6, and 8, prints the
+ * results table to the console, and writes every run to output/results.txt.
  */
 public class Main {
 
@@ -62,21 +64,23 @@ public class Main {
 	 */
 	private static void generateResults(Map<String, ToIntFunction<int[]>> sortTypes) {
 
+		String header = "=".repeat(FILE_DIVIDER_WIDTH);
+		String title = String.format("%s%n%s%n%s%n%n", header, "CS-2430 – Programming Project 1: Algorithm Performance",
+				header);
+
 		// Formatting for the results.txt output
 		String fileDivider = "-".repeat(FILE_DIVIDER_WIDTH);
 
 		StringBuilder results = new StringBuilder();
-		results.append(String.format("%s%n%s%n%s%n", fileDivider, "Comparison counts by algorithm name, n value",
-				fileDivider));
+		results.append(title);
+		results.append(String.format("%s%n%s%n", "Comparison counts by algorithm name, n value", fileDivider));
 
 		// Formatting for the console output
-		String conHeader = "=".repeat(FILE_DIVIDER_WIDTH);
 		String conDivider = "-".repeat(CONSOLE_COL_WIDTH * (INPUT_SIZES.length + 1));
 		String conCell = "%-" + CONSOLE_COL_WIDTH + "s";
 
 		StringBuilder console = new StringBuilder();
-		console.append(String.format("%s%n%s%n%s%n%n", conHeader,
-				"CS-2430 – Programming Project 1: Algorithm Performance", conHeader));
+		console.append(title);
 		console.append(String.format("%s%n%s%n", "Comparison counts (min / max / avg)", conDivider));
 		console.append(String.format(conCell, "Algorithm"));
 		for (int n : INPUT_SIZES) {
@@ -138,7 +142,7 @@ public class Main {
 			Files.createDirectories(OUTPUT_PATH.getParent());
 			Files.writeString(OUTPUT_PATH, results);
 
-			System.out.printf("%nResults written to %s%n", OUTPUT_PATH.toAbsolutePath());
+			System.out.printf("%n...%n%nResults written to %s%n", OUTPUT_PATH.toAbsolutePath());
 		} catch (IOException e) {
 			System.err.println("Could not write results: " + e.getMessage());
 		}
