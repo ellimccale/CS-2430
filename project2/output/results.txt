@@ -1,0 +1,122 @@
+========================================================================
+CS-2430 – Programming Project 2: Set Operations
+========================================================================
+
+Universal set U (n = 12), in index order:
+
+   0  Brigham Young University         1  Eagle Gate College            
+   2  Ensign College                   3  Salt Lake Community College   
+   4  Snow College                     5  Southern Utah University      
+   6  University of Utah               7  Utah State University         
+   8  Utah Tech University             9  Utah Valley University        
+  10  Weber State University          11  Westminster University        
+
+========================================================================
+Part 1 - Ordinary set operations
+========================================================================
+
+--- Set Case 1: Overlapping sets ---
+
+A         bits: 000110100100
+           set: { Salt Lake Community College, Snow College, University of Utah, Utah Valley University }
+B         bits: 100100000110
+           set: { Brigham Young University, Salt Lake Community College, Utah Valley University, Weber State University }
+
+NOT(A)    bits: 111001011011
+           set: { Brigham Young University, Eagle Gate College, Ensign College, Southern Utah University, Utah State University, Utah Tech University, Weber State University, Westminster University }
+A ∪ B     bits: 100110100110
+           set: { Brigham Young University, Salt Lake Community College, Snow College, University of Utah, Utah Valley University, Weber State University }
+A ∩ B     bits: 000100000100
+           set: { Salt Lake Community College, Utah Valley University }
+A − B     bits: 000010100000
+           set: { Snow College, University of Utah }
+A ⊕ B     bits: 100010100010
+           set: { Brigham Young University, Snow College, University of Utah, Weber State University }
+
+--- Set Case 2: Disjoint sets ---
+
+A         bits: 110110000000
+           set: { Brigham Young University, Eagle Gate College, Salt Lake Community College, Snow College }
+B         bits: 000000110011
+           set: { University of Utah, Utah State University, Weber State University, Westminster University }
+
+NOT(A)    bits: 001001111111
+           set: { Ensign College, Southern Utah University, University of Utah, Utah State University, Utah Tech University, Utah Valley University, Weber State University, Westminster University }
+A ∪ B     bits: 110110110011
+           set: { Brigham Young University, Eagle Gate College, Salt Lake Community College, Snow College, University of Utah, Utah State University, Weber State University, Westminster University }
+A ∩ B     bits: 000000000000
+           set: {  }
+A − B     bits: 110110000000
+           set: { Brigham Young University, Eagle Gate College, Salt Lake Community College, Snow College }
+A ⊕ B     bits: 110110110011
+           set: { Brigham Young University, Eagle Gate College, Salt Lake Community College, Snow College, University of Utah, Utah State University, Weber State University, Westminster University }
+
+--- Set Case 3: Universal set and empty set ---
+
+A         bits: 111111111111
+           set: { Brigham Young University, Eagle Gate College, Ensign College, Salt Lake Community College, Snow College, Southern Utah University, University of Utah, Utah State University, Utah Tech University, Utah Valley University, Weber State University, Westminster University }
+B         bits: 000000000000
+           set: {  }
+
+NOT(A)    bits: 000000000000
+           set: {  }
+A ∪ B     bits: 111111111111
+           set: { Brigham Young University, Eagle Gate College, Ensign College, Salt Lake Community College, Snow College, Southern Utah University, University of Utah, Utah State University, Utah Tech University, Utah Valley University, Weber State University, Westminster University }
+A ∩ B     bits: 000000000000
+           set: {  }
+A − B     bits: 111111111111
+           set: { Brigham Young University, Eagle Gate College, Ensign College, Salt Lake Community College, Snow College, Southern Utah University, University of Utah, Utah State University, Utah Tech University, Utah Valley University, Weber State University, Westminster University }
+A ⊕ B     bits: 111111111111
+           set: { Brigham Young University, Eagle Gate College, Ensign College, Salt Lake Community College, Snow College, Southern Utah University, University of Utah, Utah State University, Utah Tech University, Utah Valley University, Weber State University, Westminster University }
+
+========================================================================
+Part 2 - Multiset operations
+========================================================================
+
+--- Multiset Case 1: Overlapping multisets ---
+
+A         count: [1, 0, 0, 4, 2, 0, 0, 0, 0, 2, 0, 0]
+            bag: { Brigham Young University, Salt Lake Community College (4), Snow College (2), Utah Valley University (2) }
+B         count: [3, 0, 0, 1, 2, 0, 0, 0, 0, 0, 2, 0]
+            bag: { Brigham Young University (3), Salt Lake Community College, Snow College (2), Weber State University (2) }
+
+A ∪ B     count: [3, 0, 0, 4, 2, 0, 0, 0, 0, 2, 2, 0]
+            bag: { Brigham Young University (3), Salt Lake Community College (4), Snow College (2), Utah Valley University (2), Weber State University (2) }
+A ∩ B     count: [1, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0]
+            bag: { Brigham Young University, Salt Lake Community College, Snow College (2) }
+A + B     count: [4, 0, 0, 5, 4, 0, 0, 0, 0, 2, 2, 0]
+            bag: { Brigham Young University (4), Salt Lake Community College (5), Snow College (4), Utah Valley University (2), Weber State University (2) }
+A − B     count: [0, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 0]
+            bag: { Salt Lake Community College (3), Utah Valley University (2) }
+
+--- Multiset Case 2: Identical multisets ---
+
+A         count: [1, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0]
+            bag: { Brigham Young University, Salt Lake Community College (3), Snow College (2) }
+B         count: [1, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0]
+            bag: { Brigham Young University, Salt Lake Community College (3), Snow College (2) }
+
+A ∪ B     count: [1, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0]
+            bag: { Brigham Young University, Salt Lake Community College (3), Snow College (2) }
+A ∩ B     count: [1, 0, 0, 3, 2, 0, 0, 0, 0, 0, 0, 0]
+            bag: { Brigham Young University, Salt Lake Community College (3), Snow College (2) }
+A + B     count: [2, 0, 0, 6, 4, 0, 0, 0, 0, 0, 0, 0]
+            bag: { Brigham Young University (2), Salt Lake Community College (6), Snow College (4) }
+A − B     count: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            bag: {  }
+
+--- Multiset Case 3: B >= A for every element ---
+
+A         count: [2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0]
+            bag: { Brigham Young University (2), Snow College (2) }
+B         count: [3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1]
+            bag: { Brigham Young University (3), Snow College (2), Westminster University }
+
+A ∪ B     count: [3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 1]
+            bag: { Brigham Young University (3), Snow College (2), Westminster University }
+A ∩ B     count: [2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0]
+            bag: { Brigham Young University (2), Snow College (2) }
+A + B     count: [5, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1]
+            bag: { Brigham Young University (5), Snow College (4), Westminster University }
+A − B     count: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            bag: {  }
