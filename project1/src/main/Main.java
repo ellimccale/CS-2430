@@ -42,7 +42,6 @@ public class Main {
 	private static final Path OUTPUT_PATH = Path.of("output", "results.txt");
 
 	public static void main(String[] args) {
-
 		Map<String, ToIntFunction<int[]>> sortTypes = new LinkedHashMap<>();
 		sortTypes.put("HeapSort", HeapSort::sort);
 		sortTypes.put("MergeSort", MergeSort::sort);
@@ -50,7 +49,6 @@ public class Main {
 		sortTypes.put("ShakerSort", ShakerSort::sort);
 
 		generateResults(sortTypes);
-
 	}
 
 	/**

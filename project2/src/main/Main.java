@@ -29,9 +29,7 @@ import main.sets.UniversalSet;
 public class Main {
 
 	private static final int OUTPUT_DIVIDER_WIDTH = 72;
-
 	private static final String DIVIDER = "=".repeat(OUTPUT_DIVIDER_WIDTH);
-
 	private static final String NL = System.lineSeparator();
 
 	private static final Path OUTPUT_PATH = Path.of("output", "results.txt");

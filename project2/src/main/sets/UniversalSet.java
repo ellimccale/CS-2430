@@ -14,7 +14,7 @@ package main.sets;
  * The universal set for this project: a fixed, ordered list of universities and
  * colleges in Utah. This class is not meant to be instantiated.
  */
-public class UniversalSet {
+public final class UniversalSet {
 
 	private static final String[] ELEMENTS = { "Brigham Young University", "Eagle Gate College", "Ensign College",
 			"Salt Lake Community College", "Snow College", "Southern Utah University", "University of Utah",
