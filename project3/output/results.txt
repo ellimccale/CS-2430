@@ -1,0 +1,79 @@
+========================================================================
+CS-2430 – Programming Project 3: Optimal Selection
+========================================================================
+
+--------------------------- All experiments ----------------------------
+
+Capacity: 700 kg
+
+   #   Experiment                           Weight (kg)   Rating   Ratio
+------------------------------------------------------------------------
+   1   Cloud Patterns                                36        5   0.139
+   2   Solar Flares                                 264        9   0.034
+   3   Solar Power                                  188        6   0.032
+   4   Binary Stars                                 203        8   0.039
+   5   Relativity                                   104        8   0.077
+   6   Seed Viability                                 7        4   0.571
+   7   Sun Spots                                     90        2   0.022
+   8   Mice Tumors                                   65        8   0.123
+   9   Microgravity Plant Growth                     75        5   0.067
+  10   Micrometeorites                              170        9   0.053
+  11   Cosmic Rays                                   80        7   0.088
+  12   Yeast Fermentation                            27        4   0.148
+
+========================================================================
+Part 1 - Three greedy strategies
+========================================================================
+
+--------------------------- Highest rating -----------------------------
+
+Total weight: 690 kg / 700 kg
+Total rating: 45
+
+   #   Experiment                           Weight (kg)   Rating   Ratio
+------------------------------------------------------------------------
+   2   Solar Flares                                 264        9   0.034
+   5   Relativity                                   104        8   0.077
+   6   Seed Viability                                 7        4   0.571
+   8   Mice Tumors                                   65        8   0.123
+  10   Micrometeorites                              170        9   0.053
+  11   Cosmic Rays                                   80        7   0.088
+
+---------------------------- Lowest weight -----------------------------
+
+Total weight: 654 kg / 700 kg
+Total rating: 52
+
+   #   Experiment                           Weight (kg)   Rating   Ratio
+------------------------------------------------------------------------
+   1   Cloud Patterns                                36        5   0.139
+   5   Relativity                                   104        8   0.077
+   6   Seed Viability                                 7        4   0.571
+   7   Sun Spots                                     90        2   0.022
+   8   Mice Tumors                                   65        8   0.123
+   9   Microgravity Plant Growth                     75        5   0.067
+  10   Micrometeorites                              170        9   0.053
+  11   Cosmic Rays                                   80        7   0.088
+  12   Yeast Fermentation                            27        4   0.148
+
+----------------------------- Best ratio -------------------------------
+
+Total weight: 654 kg / 700 kg
+Total rating: 52
+
+   #   Experiment                           Weight (kg)   Rating   Ratio
+------------------------------------------------------------------------
+   1   Cloud Patterns                                36        5   0.139
+   5   Relativity                                   104        8   0.077
+   6   Seed Viability                                 7        4   0.571
+   7   Sun Spots                                     90        2   0.022
+   8   Mice Tumors                                   65        8   0.123
+   9   Microgravity Plant Growth                     75        5   0.067
+  10   Micrometeorites                              170        9   0.053
+  11   Cosmic Rays                                   80        7   0.088
+  12   Yeast Fermentation                            27        4   0.148
+
+========================================================================
+Part 2 - Brute force search
+========================================================================
+
