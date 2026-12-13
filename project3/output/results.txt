@@ -1,5 +1,5 @@
 ========================================================================
-CS-2430 – Programming Project 3: Optimal Selection
+CS-2430 - Programming Project 3: Optimal Selection
 ========================================================================
 
 --------------------------- All experiments ----------------------------
@@ -25,7 +25,7 @@ Capacity: 700 kg
 Part 1 - Three greedy strategies
 ========================================================================
 
---------------------------- Highest rating -----------------------------
+-------------------------- "Highest" rating ----------------------------
 
 Total weight: 690 kg / 700 kg
 Total rating: 45
@@ -39,7 +39,7 @@ Total rating: 45
   10   Micrometeorites                              170        9   0.053
   11   Cosmic Rays                                   80        7   0.088
 
----------------------------- Lowest weight -----------------------------
+--------------------------- "Lowest" weight ----------------------------
 
 Total weight: 654 kg / 700 kg
 Total rating: 52
@@ -56,7 +56,7 @@ Total rating: 52
   11   Cosmic Rays                                   80        7   0.088
   12   Yeast Fermentation                            27        4   0.148
 
------------------------------ Best ratio -------------------------------
+---------------------------- "Best" ratio ------------------------------
 
 Total weight: 654 kg / 700 kg
 Total rating: 52
@@ -77,3 +77,77 @@ Total rating: 52
 Part 2 - Brute force search
 ========================================================================
 
+Searched 4096 subsets, found 2356 valid payloads (<= 700 kg)
+
+-------------------------- Optimal selection ---------------------------
+
+Total weight: 692 kg / 700 kg
+Total rating: 53
+
+   #   Experiment                           Weight (kg)   Rating   Ratio
+------------------------------------------------------------------------
+   1   Cloud Patterns                                36        5   0.139
+   4   Binary Stars                                 203        8   0.039
+   5   Relativity                                   104        8   0.077
+   6   Seed Viability                                 7        4   0.571
+   8   Mice Tumors                                   65        8   0.123
+  10   Micrometeorites                              170        9   0.053
+  11   Cosmic Rays                                   80        7   0.088
+  12   Yeast Fermentation                            27        4   0.148
+
+------------------------ Second-best selection -------------------------
+
+Total weight: 654 kg / 700 kg
+Total rating: 52
+
+   #   Experiment                           Weight (kg)   Rating   Ratio
+------------------------------------------------------------------------
+   1   Cloud Patterns                                36        5   0.139
+   5   Relativity                                   104        8   0.077
+   6   Seed Viability                                 7        4   0.571
+   7   Sun Spots                                     90        2   0.022
+   8   Mice Tumors                                   65        8   0.123
+   9   Microgravity Plant Growth                     75        5   0.067
+  10   Micrometeorites                              170        9   0.053
+  11   Cosmic Rays                                   80        7   0.088
+  12   Yeast Fermentation                            27        4   0.148
+
+------------------------ Third-best selection --------------------------
+
+Total weight: 677 kg / 700 kg
+Total rating: 51
+
+   #   Experiment                           Weight (kg)   Rating   Ratio
+------------------------------------------------------------------------
+   1   Cloud Patterns                                36        5   0.139
+   3   Solar Power                                  188        6   0.032
+   5   Relativity                                   104        8   0.077
+   6   Seed Viability                                 7        4   0.571
+   8   Mice Tumors                                   65        8   0.123
+  10   Micrometeorites                              170        9   0.053
+  11   Cosmic Rays                                   80        7   0.088
+  12   Yeast Fermentation                            27        4   0.148
+
+---------------------- Tie: Third-best selection -----------------------
+
+Total weight: 687 kg / 700 kg
+Total rating: 51
+
+   #   Experiment                           Weight (kg)   Rating   Ratio
+------------------------------------------------------------------------
+   1   Cloud Patterns                                36        5   0.139
+   4   Binary Stars                                 203        8   0.039
+   5   Relativity                                   104        8   0.077
+   6   Seed Viability                                 7        4   0.571
+   8   Mice Tumors                                   65        8   0.123
+   9   Microgravity Plant Growth                     75        5   0.067
+  10   Micrometeorites                              170        9   0.053
+  12   Yeast Fermentation                            27        4   0.148
+
+========================================================================
+Part 3 - Comparison summary
+========================================================================
+
+Results of greedy strategies...
+Result of brute force strategy...
+Summary of which strategies found the optimal payload...

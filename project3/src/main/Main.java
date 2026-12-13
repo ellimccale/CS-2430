@@ -17,6 +17,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+import main.knapsack.BruteForceSolver;
 import main.knapsack.Experiment;
 import main.knapsack.GreedySolver;
 import main.knapsack.Payload;
@@ -28,9 +29,9 @@ import main.knapsack.Payload;
  */
 public class Main {
 
-	private static final int OUTPUT_DIVIDER_WIDTH = 72;
-	private static final String HEADER_DIVIDER = "=".repeat(OUTPUT_DIVIDER_WIDTH);
-	private static final String ROW_DIVIDER = "-".repeat(OUTPUT_DIVIDER_WIDTH);
+	private static final int OUTPUT_LINE_WIDTH = 72;
+	private static final String HEADER_DIVIDER = "=".repeat(OUTPUT_LINE_WIDTH);
+	private static final String ROW_DIVIDER = "-".repeat(OUTPUT_LINE_WIDTH);
 	private static final String NL = System.lineSeparator();
 
 	private static final Path OUTPUT_PATH = Path.of("output", "results.txt");
@@ -49,6 +50,7 @@ public class Main {
 		results.append(titleAndLegend());
 		results.append(NL).append(threeGreedyStrategies());
 		results.append(NL).append(bruteForceSearch());
+		results.append(NL).append(comparisonSummary());
 
 		System.out.print(results);
 		writeResults(results);
@@ -66,7 +68,7 @@ public class Main {
 	private static String titleAndLegend() {
 		StringBuilder sb = new StringBuilder();
 
-		sb.append(sectionHeader("CS-2430 – Programming Project 3: Optimal Selection"));
+		sb.append(sectionHeader("CS-2430 - Programming Project 3: Optimal Selection"));
 		sb.append(payloadHeader("All experiments"));
 		sb.append(String.format("Capacity: %d kg%n%n", MAX_WEIGHT));
 		sb.append(formatTable(EXPERIMENTS));
@@ -86,13 +88,13 @@ public class Main {
 		sb.append(sectionHeader("Part 1 - Three greedy strategies"));
 
 		Payload highestRating = GreedySolver.highestRatingFirst(EXPERIMENTS, MAX_WEIGHT);
-		sb.append(formatPayload("Highest rating", highestRating));
+		sb.append(formatPayload("\"Highest\" rating", highestRating));
 
 		Payload lowestWeight = GreedySolver.lightestFirst(EXPERIMENTS, MAX_WEIGHT);
-		sb.append(NL).append(formatPayload("Lowest weight", lowestWeight));
+		sb.append(NL).append(formatPayload("\"Lowest\" weight", lowestWeight));
 
 		Payload bestRatio = GreedySolver.bestRatioFirst(EXPERIMENTS, MAX_WEIGHT);
-		sb.append(NL).append(formatPayload("Best ratio", bestRatio));
+		sb.append(NL).append(formatPayload("\"Best\" ratio", bestRatio));
 
 		return sb.toString();
 	}
@@ -107,6 +109,29 @@ public class Main {
 		StringBuilder sb = new StringBuilder();
 
 		sb.append(sectionHeader("Part 2 - Brute force search"));
+
+		List<Payload> results = BruteForceSolver.validPayloads(EXPERIMENTS, MAX_WEIGHT);
+		sb.append(String.format("Searched %.0f subsets, found %d valid payloads (<= %d kg)%n%n",
+				Math.pow(2, EXPERIMENTS.size()), results.size(), MAX_WEIGHT));
+		sb.append(formatPayload("Optimal selection", results.get(0)));
+		sb.append(NL).append(formatPayload("Second-best selection", results.get(1)));
+		sb.append(NL).append(formatPayload("Third-best selection", results.get(2)));
+		sb.append(NL).append(formatPayload("Tie: Third-best selection", results.get(3)));
+
+		return sb.toString();
+	}
+
+	/**
+	 *
+	 * @return
+	 */
+	private static String comparisonSummary() {
+		StringBuilder sb = new StringBuilder();
+
+		sb.append(sectionHeader("Part 3 - Comparison summary"));
+		sb.append(wrap("Results of greedy strategies...")).append(NL);
+		sb.append(wrap("Result of brute force strategy...")).append(NL);
+		sb.append(wrap("Summary of which strategies found the optimal payload...")).append(NL);
 
 		return sb.toString();
 	}
@@ -139,7 +164,6 @@ public class Main {
 		String nameCell = "%-38s";
 		String weightCell = "%13s";
 		String ratingCell = "%9s";
-		String ratioCell = "%8.3f";
 
 		sb.append(String.format(numberCell, "#"));
 		sb.append(String.format(nameCell, "   Experiment"));
@@ -153,7 +177,7 @@ public class Main {
 			sb.append(String.format(nameCell, "   " + experiment.name()));
 			sb.append(String.format(weightCell, experiment.weight()));
 			sb.append(String.format(ratingCell, experiment.rating()));
-			sb.append(String.format(ratioCell, experiment.ratio()));
+			sb.append(String.format("%8.3f", experiment.ratio()));
 			sb.append(NL);
 		}
 
@@ -185,9 +209,38 @@ public class Main {
 	 * @return the formatted payload header
 	 */
 	private static String payloadHeader(String title) {
-		int lineWidth = (OUTPUT_DIVIDER_WIDTH - title.length()) / 2;
+		int lineWidth = (OUTPUT_LINE_WIDTH - title.length()) / 2;
 		int offset = title.length() % 2 == 0 ? 2 : 1;
 		return String.format("%s %s %s%n%n", "-".repeat(lineWidth - offset), title, "-".repeat(lineWidth));
+	}
+
+	/**
+	 * Wraps text so no line is longer than the given width, breaking at spaces.
+	 *
+	 * @param text  the text to wrap; should not contain line breaks
+	 * @param width the maximum line length, in characters
+	 * @return the wrapped text
+	 */
+	private static String wrap(String text) {
+		StringBuilder sb = new StringBuilder();
+		int lineLength = 0;
+
+		for (String word : text.split(" ")) {
+			if (lineLength > 0 && lineLength + 1 + word.length() > OUTPUT_LINE_WIDTH) {
+				// The word won't fit on this line, so start a new one
+				sb.append(NL);
+				lineLength = 0;
+			} else if (lineLength > 0) {
+				// The word fits, so separate it from the previous word
+				sb.append(' ');
+				lineLength++;
+			}
+
+			sb.append(word);
+			lineLength += word.length();
+		}
+
+		return sb.toString();
 	}
 
 	// -------------------------------------------------------------------------
