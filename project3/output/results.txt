@@ -148,6 +148,7 @@ Total rating: 51
 Part 3 - Comparison summary
 ========================================================================
 
-Results of greedy strategies...
-Result of brute force strategy...
-Summary of which strategies found the optimal payload...
+Optimal (brute force):  rating 53, 692 kg
+Highest rating first:   rating 45, 690 kg   did not match (-8)
+Lightest first:         rating 52, 654 kg   did not match (-1)
+Best ratio first:       rating 52, 654 kg   did not match (-1)

@@ -41,16 +41,22 @@ public class Main {
 	}
 
 	/**
-	 * Builds the full report, prints it to the console, and writes it to
-	 * output/results.txt.
+	 * Runs every strategy once, builds the full report from the results, prints it
+	 * to the console, and writes it to output/results.txt.
 	 */
 	private static void generateResults() {
+		Payload highestRating = GreedySolver.highestRatingFirst(EXPERIMENTS, MAX_WEIGHT);
+		Payload lightest = GreedySolver.lightestFirst(EXPERIMENTS, MAX_WEIGHT);
+		Payload bestRatio = GreedySolver.bestRatioFirst(EXPERIMENTS, MAX_WEIGHT);
+		List<Payload> validPayloads = BruteForceSolver.validPayloads(EXPERIMENTS, MAX_WEIGHT);
+		Payload optimal = validPayloads.get(0);
+
 		StringBuilder results = new StringBuilder();
 
 		results.append(titleAndLegend());
-		results.append(NL).append(threeGreedyStrategies());
-		results.append(NL).append(bruteForceSearch());
-		results.append(NL).append(comparisonSummary());
+		results.append(NL).append(threeGreedyStrategies(highestRating, lightest, bestRatio));
+		results.append(NL).append(bruteForceSearch(validPayloads));
+		results.append(NL).append(comparisonSummary(optimal, highestRating, lightest, bestRatio));
 
 		System.out.print(results);
 		writeResults(results);
@@ -77,61 +83,68 @@ public class Main {
 	}
 
 	/**
-	 * Runs the three greedy strategies (highest rating first, lightest first, and
-	 * best ratio first) and formats each resulting payload with its totals.
+	 * Formats the payloads selected by the three greedy strategies, each with its
+	 * totals.
 	 *
+	 * @param highestRating the payload from the highest-rating-first strategy
+	 * @param lightest      the payload from the lightest-first strategy
+	 * @param bestRatio     the payload from the best-ratio-first strategy
 	 * @return the formatted Part 1 section
 	 */
-	private static String threeGreedyStrategies() {
+	private static String threeGreedyStrategies(Payload highestRating, Payload lightest, Payload bestRatio) {
 		StringBuilder sb = new StringBuilder();
 
 		sb.append(sectionHeader("Part 1 - Three greedy strategies"));
-
-		Payload highestRating = GreedySolver.highestRatingFirst(EXPERIMENTS, MAX_WEIGHT);
-		sb.append(formatPayload("\"Highest\" rating", highestRating));
-
-		Payload lowestWeight = GreedySolver.lightestFirst(EXPERIMENTS, MAX_WEIGHT);
-		sb.append(NL).append(formatPayload("\"Lowest\" weight", lowestWeight));
-
-		Payload bestRatio = GreedySolver.bestRatioFirst(EXPERIMENTS, MAX_WEIGHT);
-		sb.append(NL).append(formatPayload("\"Best\" ratio", bestRatio));
+		sb.append(formatPayload("Highest rating first", highestRating));
+		sb.append(NL).append(formatPayload("Lightest first", lightest));
+		sb.append(NL).append(formatPayload("Best ratio first", bestRatio));
 
 		return sb.toString();
 	}
 
 	/**
-	 * Runs the brute-force search and formats the three highest-rated valid
-	 * payloads, marking the optimal one.
+	 * Formats the brute-force results: how many subsets were possible and how many
+	 * were valid, followed by the three highest-ranked payloads.
 	 *
+	 * @param validPayloads every valid payload, ranked best first
 	 * @return the formatted Part 2 section
 	 */
-	private static String bruteForceSearch() {
+	private static String bruteForceSearch(List<Payload> validPayloads) {
 		StringBuilder sb = new StringBuilder();
 
 		sb.append(sectionHeader("Part 2 - Brute force search"));
 
-		List<Payload> results = BruteForceSolver.validPayloads(EXPERIMENTS, MAX_WEIGHT);
-		sb.append(String.format("Searched %.0f subsets, found %d valid payloads (<= %d kg)%n%n",
-				Math.pow(2, EXPERIMENTS.size()), results.size(), MAX_WEIGHT));
-		sb.append(formatPayload("Optimal selection", results.get(0)));
-		sb.append(NL).append(formatPayload("Second-best selection", results.get(1)));
-		sb.append(NL).append(formatPayload("Third-best selection", results.get(2)));
-		sb.append(NL).append(formatPayload("Tie: Third-best selection", results.get(3)));
+		int subsetCount = (int) Math.pow(2, EXPERIMENTS.size());
+		sb.append(String.format("2^%d = %d possible subsets, %d valid (<= %d kg)%n%n", EXPERIMENTS.size(), subsetCount,
+				validPayloads.size(), MAX_WEIGHT));
+
+		sb.append(formatPayload("Optimal selection", validPayloads.get(0)));
+		sb.append(NL).append(formatPayload("Second-best selection", validPayloads.get(1)));
+		sb.append(NL).append(formatPayload("Third-best selection", validPayloads.get(2)));
 
 		return sb.toString();
 	}
 
 	/**
+	 * Formats a summary comparing each greedy strategy with the optimal payload,
+	 * stating whether each one matched the optimal rating.
 	 *
-	 * @return
+	 * @param optimal       the optimal payload from the brute-force search
+	 * @param highestRating the payload from the highest-rating-first strategy
+	 * @param lightest      the payload from the lightest-first strategy
+	 * @param bestRatio     the payload from the best-ratio-first strategy
+	 * @return the formatted Part 3 section
 	 */
-	private static String comparisonSummary() {
+	private static String comparisonSummary(Payload optimal, Payload highestRating, Payload lightest,
+			Payload bestRatio) {
 		StringBuilder sb = new StringBuilder();
 
 		sb.append(sectionHeader("Part 3 - Comparison summary"));
-		sb.append(wrap("Results of greedy strategies...")).append(NL);
-		sb.append(wrap("Result of brute force strategy...")).append(NL);
-		sb.append(wrap("Summary of which strategies found the optimal payload...")).append(NL);
+		sb.append(String.format("%-24srating %d, %d kg%n", "Optimal (brute force):", optimal.totalRating(),
+				optimal.totalWeight()));
+		sb.append(comparison("Highest rating first:", highestRating, optimal)).append(NL);
+		sb.append(comparison("Lightest first:", lightest, optimal)).append(NL);
+		sb.append(comparison("Best ratio first:", bestRatio, optimal)).append(NL);
 
 		return sb.toString();
 	}
@@ -215,32 +228,19 @@ public class Main {
 	}
 
 	/**
-	 * Wraps text so no line is longer than the given width, breaking at spaces.
+	 * Formats one line of the comparison summary: the selection's totals and
+	 * whether it matched the optimal rating.
 	 *
-	 * @param text  the text to wrap; should not contain line breaks
-	 * @param width the maximum line length, in characters
-	 * @return the wrapped text
+	 * @param label     the strategy name
+	 * @param selection the payload chosen by the strategy
+	 * @param optimal   the optimal payload to compare against
+	 * @return the formatted summary line, without a trailing line break
 	 */
-	private static String wrap(String text) {
-		StringBuilder sb = new StringBuilder();
-		int lineLength = 0;
-
-		for (String word : text.split(" ")) {
-			if (lineLength > 0 && lineLength + 1 + word.length() > OUTPUT_LINE_WIDTH) {
-				// The word won't fit on this line, so start a new one
-				sb.append(NL);
-				lineLength = 0;
-			} else if (lineLength > 0) {
-				// The word fits, so separate it from the previous word
-				sb.append(' ');
-				lineLength++;
-			}
-
-			sb.append(word);
-			lineLength += word.length();
-		}
-
-		return sb.toString();
+	private static String comparison(String label, Payload selection, Payload optimal) {
+		int difference = selection.totalRating() - optimal.totalRating();
+		String result = difference == 0 ? "matched optimal" : "did not match (" + difference + ")";
+		return String.format("%-24srating %d, %d kg   %s", label, selection.totalRating(), selection.totalWeight(),
+				result);
 	}
 
 	// -------------------------------------------------------------------------
