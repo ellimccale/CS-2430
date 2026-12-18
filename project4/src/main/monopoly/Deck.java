@@ -53,6 +53,8 @@ public final class Deck {
 	private final List<Card> drawPile;
 	private final List<Card> discardPile;
 
+	private Card heldJailCard;
+
 	/**
 	 * Creates a deck from the given cards and shuffles it.
 	 *
@@ -156,6 +158,8 @@ public final class Deck {
 
 		if (!card.getOutOfJailFree()) {
 			discardPile.add(card);
+		} else {
+			heldJailCard = card;
 		}
 
 		return card;
@@ -165,17 +169,17 @@ public final class Deck {
 	 * Returns a used Get Out of Jail Free card to this deck's discard pile. It goes
 	 * back into play at the next reshuffle.
 	 *
-	 * @param card the Get Out of Jail Free card the player just used
-	 * @throws IllegalArgumentException if {@code card} is not a Get Out of Jail
-	 *                                  Free card, which would mean the turn engine
-	 *                                  has a bug
+	 * @throws IllegalStateException if the player is not holding this deck's Get
+	 *                               Out of Jail Free card, which would mean the
+	 *                               turn engine and the deck disagree
 	 */
-	public void returnCard(Card card) {
-		if (!card.getOutOfJailFree()) {
-			throw new IllegalArgumentException("Can't return a card that isn't the Get Out of Jail Free card");
+	public void returnJailCard() {
+		if (heldJailCard == null) {
+			throw new IllegalStateException("This deck's Get Out of Jail Free card is not held by the player");
 		}
 
-		discardPile.add(card);
+		discardPile.add(heldJailCard);
+		heldJailCard = null;
 	}
 
 }
