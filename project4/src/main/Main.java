@@ -7,10 +7,21 @@
  */
 package main;
 
+import main.monopoly.Board;
+
+import static main.monopoly.MonopolyData.*;
+
 public class Main {
 
+	private static Board board = new Board();
+
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+
+		// Sanity check for expected returns
+		System.out.println(board.nearest(7, RAILROADS)); // 15
+		System.out.println(board.nearest(22, UTILITIES)); // 28
+		System.out.println(board.nearest(36, RAILROADS)); // 5
+		System.out.println(board.advance(39, 2)); // 1
 
 	}
 
