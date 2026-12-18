@@ -7,9 +7,13 @@
  */
 package main;
 
-import main.monopoly.Board;
+import static main.monopoly.MonopolyData.RAILROADS;
+import static main.monopoly.MonopolyData.UTILITIES;
 
-import static main.monopoly.MonopolyData.*;
+import java.util.Random;
+
+import main.monopoly.Board;
+import main.monopoly.Deck;
 
 public class Main {
 
@@ -22,6 +26,12 @@ public class Main {
 		System.out.println(board.nearest(22, UTILITIES)); // 28
 		System.out.println(board.nearest(36, RAILROADS)); // 5
 		System.out.println(board.advance(39, 2)); // 1
+
+		// Check for distinct cards
+		Deck chance = Deck.chance(new Random(1));
+		for (int i = 0; i < 39; i++) {
+			System.out.println(chance.draw().text());
+		}
 
 	}
 

@@ -23,8 +23,8 @@ public final class MonopolyData {
 	public static final int[] UTILITIES = { 12, 28 };
 
 	/**
-	 * Display name of each square, indexed by board position (0–39).
-	 * Street properties are prefixed with their color group.
+	 * Display name of each square, indexed by board position (0–39). Street
+	 * properties are prefixed with their color group.
 	 */
 	// @formatter:off
 	public static final String[] BOARD_SQUARES = {
@@ -69,11 +69,13 @@ public final class MonopolyData {
 		"Luxury Tax",                      // 38
 		"(Blue) Boardwalk"                 // 39
 	};
+	// @formatter:on
 
 	/**
 	 * Type of each square, indexed by board position (0–39). Lines up with
 	 * {@link #BOARD_SQUARES}.
 	 */
+	// @formatter:off
 	public static final SquareType[] SQUARE_TYPES = {
 		SquareType.GO,              // 0
 		SquareType.PROPERTY,        // 1
@@ -116,8 +118,10 @@ public final class MonopolyData {
 		SquareType.TAX,             // 38
 		SquareType.PROPERTY         // 39
 	};
+	// @formatter:on
 
 	/** Printed text of each Chance card, indexed by card number (0–15). */
+	// @formatter:off
 	public static final String[] CHANCE_TEXT = {
 		"Advance to Boardwalk", // 0
 		"Advance to Go (Collect $200)", // 1
@@ -136,10 +140,12 @@ public final class MonopolyData {
 		"You have been elected Chairman of the Board. Pay each player $50", // 14
 		"Your building loan matures. Collect $150" // 15
 	};
+	// @formatter:on
 
 	/**
 	 * Movement for each Chance card, indexed by card number (0–15).
 	 */
+	// @formatter:off
 	public static final int[][] CHANCE_TARGETS = {
 		{ 39 },    // 0 Advance to Boardwalk
 		{ GO },    // 1 Advance to Go
@@ -158,12 +164,13 @@ public final class MonopolyData {
 		{},        // 14 Chairman of the Board
 		{}         // 15 Building loan matures
 	};
+	// @formatter:on
 
 	/**
-	 * {@code true} for the Chance card the player keeps instead of
-	 * discarding. It stays out of the deck while held and goes to the
-	 * discard pile when used.
+	 * {@code true} for the Chance card the player keeps instead of discarding. It
+	 * stays out of the deck while held and goes to the discard pile when used.
 	 */
+	// @formatter:off
 	public static final boolean[] CHANCE_GET_OUT_OF_JAIL_FREE = {
 		false, // 0
 		false, // 1
@@ -182,11 +189,13 @@ public final class MonopolyData {
 		false, // 14
 		false  // 15
 	};
+	// @formatter:on
 
 	/**
-	 * {@code true} for the Chance card that puts the player in Jail. Check
-	 * this before applying the card's target.
+	 * {@code true} for the Chance card that puts the player in Jail. Check this
+	 * before applying the card's target.
 	 */
+	// @formatter:off
 	public static final boolean[] CHANCE_SEND_TO_JAIL = {
 		false, // 0
 		false, // 1
@@ -205,11 +214,12 @@ public final class MonopolyData {
 		false, // 14
 		false  // 15
 	};
+	// @formatter:on
 
 	/**
-	 * Printed text of each Community Chest card, indexed by card number
-	 * (0–15).
+	 * Printed text of each Community Chest card, indexed by card number (0–15).
 	 */
+	// @formatter:off
 	public static final String[] COMMUNITY_CHEST_TEXT = {
 		"Advance to Go (Collect $200)", // 0
 		"Bank error in your favor. Collect $200", // 1
@@ -228,11 +238,13 @@ public final class MonopolyData {
 		"You have won second prize in a beauty contest. Collect $10", // 14
 		"You inherit $100" // 15
 	};
+	// @formatter:on
 
 	/**
-	 * Movement for each Community Chest card, indexed by card number (0–15).
-	 * Only "Advance to Go" and "Go to Jail" move the player.
+	 * Movement for each Community Chest card, indexed by card number (0–15). Only
+	 * "Advance to Go" and "Go to Jail" move the player.
 	 */
+	// @formatter:off
 	public static final int[][] COMMUNITY_CHEST_TARGETS = {
 		{ GO },   // 0 Advance to Go
 		{},       // 1 Bank error in your favor
@@ -251,12 +263,14 @@ public final class MonopolyData {
 		{},       // 14 Second prize in a beauty contest
 		{}        // 15 You inherit $100
 	};
+	// @formatter:on
 
 	/**
 	 * {@code true} for the Community Chest card the player keeps instead of
-	 * discarding. It stays out of the deck while held and goes to the
-	 * discard pile when used.
+	 * discarding. It stays out of the deck while held and goes to the discard pile
+	 * when used.
 	 */
+	// @formatter:off
 	public static final boolean[] COMMUNITY_CHEST_GET_OUT_OF_JAIL_FREE = {
 		false, // 0
 		false, // 1
@@ -275,11 +289,13 @@ public final class MonopolyData {
 		false, // 14
 		false  // 15
 	};
+	// @formatter:on
 
 	/**
-	 * {@code true} for the Community Chest card that puts the player in
-	 * Jail. Check this before applying the card's target.
+	 * {@code true} for the Community Chest card that puts the player in Jail. Check
+	 * this before applying the card's target.
 	 */
+	// @formatter:off
 	public static final boolean[] COMMUNITY_CHEST_SEND_TO_JAIL = {
 		false, // 0
 		false, // 1
